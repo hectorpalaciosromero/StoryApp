@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <application
+        android:name=".administrador.MisFunciones"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_storya"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_storya_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.StoryApp">
+        <activity
+            android:name=".Cliente.EditarPerfilCliente"
+            android:exported="false" />
+        <activity
+            android:name=".Cliente.TopDescargados"
+            android:exported="false" />
+        <activity
+            android:name=".Cliente.TopVistos"
+            android:exported="false" />
+        <activity
+            android:name=".Cliente.DetalleLibro_Cliente"
+            android:exported="false" />
+        <activity
+            android:name=".LeerLibro"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.DetalleLibro"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.EditarPerfilAdmin"
+            android:exported="false" />
+        <activity
+            android:name=".Cliente.ListaPdfCliente"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.ActualizarLibro"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.ListaPdfAdmin"
+            android:exported="false" />
+        <activity
+            android:name=".Cliente.Login_Cliente"
+            android:exported="false"
+            android:theme="@style/Theme.StoryApp" />
+        <activity
+            android:name=".Cliente.MainActivityCliente"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.Agregar_Pdf"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.Agregar_Categoria"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.Login_Admin"
+            android:exported="false" />
+        <activity
+            android:name=".administrador.Registrar_Admin"
+            android:exported="false" />
+        <activity
+            android:name=".Cliente.Registro_Cliente"
+            android:exported="false" />
+        <activity
+            android:name=".Elegir_rol"
+            android:exported="false" />
+        <activity
+            android:name=".Bienvenida"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true" />
+    </application>
+
+</manifest>

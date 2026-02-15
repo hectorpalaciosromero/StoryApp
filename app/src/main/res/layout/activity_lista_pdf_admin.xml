@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".administrador.ListaPdfAdmin">
+
+    <!--Toolbar-->
+    <RelativeLayout
+        android:id="@+id/toolbarRLListarPdf"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/m_toolbar_height"
+        android:layout_marginTop="20dp">
+
+        <!-- 🔹 Botón regresar -->
+        <ImageButton
+            android:id="@+id/Ib_regresar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_regresar"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_centerVertical="true"
+            android:contentDescription="Regresar" />
+
+        <!-- 🔹 Solo mostrar categoría -->
+        <TextView
+            android:id="@+id/Txt_categoria_libro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/Txt_categoria_libro"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="10dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_alignParentBottom="true"
+            android:background="#cccccc" />
+    </RelativeLayout>
+
+    <!--Buscar libro-->
+    <EditText
+        android:id="@+id/Et_buscar_libro_admin"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_below="@id/toolbarRLListarPdf"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="10dp"
+        android:hint="@string/Et_buscar_libro_admin"
+        android:drawableStart="@drawable/ic_buscar"
+        android:paddingHorizontal="12dp" />
+
+    <!--Lista de libros-->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/Rv_libros_admin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/Et_buscar_libro_admin"
+        android:layout_margin="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_libro_admin" />
+
+</RelativeLayout>
