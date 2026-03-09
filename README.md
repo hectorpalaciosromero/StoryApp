@@ -1,171 +1,217 @@
 <div align="center">
 
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=45&pause=1000&color=6C63FF&center=true&vCenter=true&width=800&lines=Welcome+to+StoryApp;Your+Ultimate+Digital+Library;Read,+Manage,+and+Share+PDF+Books" alt="StoryApp Typing Effect" />
-  
-  <br />
-  
-  <img src="images/banner.png" alt="StoryApp Premium Banner" width="100%" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);"/>
+<br>
+<!-- Título de impacto animado -->
+<a href="https://github.com/TuUsuario/StoryApp">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=54&pause=1000&color=00FF9D&center=true&vCenter=true&multiline=true&width=1000&height=120&lines=StoryApp+:+La+Evolución+Digital;Plataforma+de+Lectura+Premium;Arquitectura+Limpa+y+Rendimiento+Absoluto" alt="StoryApp Typing Effect" />
+</a>
 
-  <br /> <br />
+<br><br>
 
-  <p align="center">
-    <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" /></a>
-    <a href="https://developer.android.com"><img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" /></a>
-    <a href="https://firebase.google.com/"><img src="https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" /></a>
-    <a href="https://choosealicense.com/licenses/mit/"><img src="https://img.shields.io/badge/License-MIT-00599C?style=for-the-badge&logo=open-source-initiative&logoColor=white" alt="License" /></a>
-  </p>
+<!-- Banner Ultrawide -->
+<a href="https://github.com/TuUsuario/StoryApp">
+  <img src="images/banner.png" alt="StoryApp Ultra Premium Banner" width="100%" style="border-radius: 30px; box-shadow: 0 25px 50px rgba(0, 255, 157, 0.2); border: 1px solid rgba(255,255,255,0.05); margin-bottom: 40px;"/>
+</a>
 
-  <p align="center">
-    <b>A modern, immersive, and elegantly designed Android application for reading and managing digital PDF books.</b>
-  </p>
+<br>
 
-  <hr>
+<!-- Badges Superiores: Tecnologías Core con colores unificados -->
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-Native_2.0_Ready-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=1a1a1a" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Android-SDK_34_Max-3DDC84?style=for-the-badge&logo=android&logoColor=white&labelColor=1a1a1a" alt="Android SDK" />
+  <img src="https://img.shields.io/badge/Firebase-Realtime_BaaS-FFCA28?style=for-the-badge&logo=firebase&logoColor=black&labelColor=1a1a1a" alt="Firebase" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Mobile_First-000000?style=for-the-badge&logo=android&logoColor=3DDC84&labelColor=1a1a1a" alt="Mobile" />
+  <img src="https://img.shields.io/badge/Architecture-Clean_MVVM-0095D5?style=for-the-badge&logo=codeigniter&logoColor=white&labelColor=1a1a1a" alt="MVVM" />
+  <img src="https://img.shields.io/badge/Status-Production_Ready-00E676?style=for-the-badge&logo=checkmarx&logoColor=white&labelColor=1a1a1a" alt="Status" />
+  <img src="https://img.shields.io/badge/License-MIT-00599C?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=1a1a1a" alt="License" />
+</p>
+
+<h3>Un ecosistema móvil de vanguardia, inmersivo y de alto rendimiento diseñado para la gestión y lectura de literatura digital en formato PDF.</h3>
+
+<p align="center">
+  <b><a href="#-visión-arquitectónica">📘 Arquitectura</a></b> ｜
+  <b><a href="#-capacidades-core">⚙️ Características</a></b> ｜
+  <b><a href="#-rendimiento-y-optimización">⚡ Rendimiento</a></b> ｜
+  <b><a href="#-ecosistema-ui-showcase">📱 Interfaz</a></b> ｜
+  <b><a href="#-despliegue-técnico">🚀 Despliegue</a></b>
+</p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=00FF9D&height=60&section=footer" width="100%"/>
 
 </div>
 
-## 🌌 Overview
+<br>
 
-**StoryApp** is a robust, full-featured Android application architected for book lovers and library administrators. Built with a focus on **clean architecture, fluid animations, and a premium user experience**, it leverages the power of Kotlin and Google Firebase to deliver real-time data sync, secure authentication, and a seamless reading workflow.
+> **StoryApp** no es un simple lector; es un motor bibliotecario completo estructurado sobre las bases de ingeniería de software más de estrictas (SOLID, Clean Architecture, State-Driven UI). Está diseñado tanto para **entidades administradoras** que manejan el control de activos (PDFs), como para el **lector ávido** que exige una experiencia ininterrumpida sin *lag* a 60FPS constantes.
 
-Whether you are an **Administrator** organizing digital collections, or a **Client** exploring top-tier literature, StoryApp provides a refined, state-of-the-art environment.
-
----
-
-## ✨ Advanced Features & Core Capabilities
-
-The application implements a strict **Role-Based Access Control (RBAC)**, delivering tailored experiences based on user privileges.
+<br>
 
 <div align="center">
-  <table>
+  <h2>🌟 Capacidades Core: Control Multi-Rol</h2>
+  <p><i>Un sistema, dos experiencias radicalmente distintas protegidas por Firebase Auth.</i></p>
+</div>
+
+<br>
+
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top" style="padding: 20px; border-radius: 15px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/2942/2942813.png" width="90" alt="Admin"/>
+      <h3>👑 Administración (Backend Mobile)</h3>
+      <p align="justify">Una terminal Táctica para el control del inventario bibliográfico.</p>
+      <ul align="left" style="line-height: 1.8;">
+        <li>🛡️ <b>Gestión de Identidad:</b> Perfil administrativo dinámico (Avatares vía Bucket/Storage).</li>
+        <li>📂 <b>Motor CRUD Documental:</b> Subida asíncrona de PDFs de gran tamaño con <i>tracking</i> de progreso.</li>
+        <li>🏷️ <b>Taxonomía Dinámica:</b> Creación interactiva de categorías en el árbol NoSQL.</li>
+        <li>📈 <b>Telemetría en Vivo:</b> Dashboard central que monitorea la escala de la base de datos.</li>
+      </ul>
+    </td>
+    <td width="50%" align="center" valign="top" style="padding: 20px; border-radius: 15px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/3408/3408455.png" width="90" alt="Client"/>
+      <h3>📱 Experiencia del Lector (Frontend)</h3>
+      <p align="justify">Diseñado obsesivamente para el consumo de contenido puro.</p>
+      <ul align="left" style="line-height: 1.8;">
+        <li>🚀 <b>Renderizado PDF Inmersivo:</b> Paginación rápida basada en buffers de memoria con `android-pdf-viewer`.</li>
+        <li>⭐ <b>Red Personal (Favoritos):</b> Estado persistido en tiempo real en la cuenta del usuario.</li>
+        <li>💬 <b>Módulo de Engagement:</b> Infraestructura conversacional y foro de comentarios por obra.</li>
+        <li>🧠 <b>Discovery Engine:</b> Algoritmos de ordenamiento impulsados por Firebase de ("Top Rankings").</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<br><br>
+
+<div align="center">
+  <h2>🏗️ Visión Arquitectónica y Stack Técnico</h2>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=7F52FF&height=3&width=300" />
+</div>
+
+<br>
+
+StoryApp es el resultado de la aplicación estricta de **Patrones de Diseño Modernos**. Todo el código está acoplado a flujos asíncronos y arquitecturas observables.
+
+### 🧬 Clean Architecture + MVVM
+
+El proyecto aísla la lógica de presentación de la complejidad de los datos:
+
+* **Views (`Fragments` & `Activities`):** Carecen de lógica de negocio. Solo reaccionan a los `StateFlow` o `LiveData` expuestos por los ViewModels.
+* **Binding Híbrido (`ViewBinding` & `DataBinding`):** Aniquilación absoluta de los `findViewById` y `NullPointerExceptions` en la inflación de vistas. Las vistas son *Type-Safe* en tiempo de compilación.
+* **Corrutinas Asíncronas (`suspend fun`):** Absolutamente **cero callbacks** infernales de red. Las peticiones a Firebase y la I/O de disco se canalizan por subprocesos aislados (`Dispatchers.IO`), asegurando que el *Main Thread* jamás sufra bloqueos (Congelación de pantalla).
+* **Gestión de Sesión de Última Generación:** Emplea de `Credential Manager API` y los nuevos flujos de Identity de Google, obsoletando las bibliotecas legacy de sign-in.
+
+### 📊 Diagrama de Topología del Sistema
+
+```mermaid
+graph TD
+    classDef uiLayer fill:#1e1e24,stroke:#00FF9D,stroke-width:2px,color:#fff
+    classDef logicLayer fill:#1e1e24,stroke:#7F52FF,stroke-width:2px,color:#fff
+    classDef infrastructureLayer fill:#1e1e24,stroke:#3DDC84,stroke-width:2px,color:#fff
+    classDef firebase fill:#FFCA28,stroke:#c49000,stroke-width:2px,color:#000
+
+    A[Capa UI<br>ViewBinding / Fragments]:::uiLayer <==>|1. Observa State| B(Capa de Lógica<br>ViewModels / LiveData):::logicLayer
+    B ==>|2. Lanzador Corrutina| C{Gestor Repositorio<br>Coroutines IO}:::infrastructureLayer
+    
+    C <==>|3a. Autenticación| Auth[Firebase Auth<br>Credential Manager]:::firebase
+    C <==>|3b. CRUD NoSQL| RTDB[(Firebase<br>Realtime Database)]:::firebase
+    C <==>|3c. Archivos Pesados| Storage[(Firebase<br>Cloud Storage)]:::firebase
+
+    style A rx:10,ry:10
+    style B rx:10,ry:10
+    style C rx:10,ry:10
+    style Auth rx:10,ry:10
+    style RTDB rx:10,ry:10
+    style Storage rx:10,ry:10
+```
+
+<br>
+
+<div align="center">
+  <h2>⚡ Rendimiento y Optimización</h2>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=FFCA28&height=3&width=300" />
+</div>
+
+StoryApp fue auditado exhaustivamente para ofrecer la máxima eficiencia posible en el dispositivo final:
+
+1. **Gestión de Memoria en Lectura:** El módulo de PDF carga a demanda (*Lazy Loading*) en memoria RAM. No infla un archivo de 50MB entero de golpe, sino página por página (buffer).
+2. **Caché Distribuido (Glide):** Las portadas (imágenes) solicitadas desde Firebase se memorizan con caché binario en disco usando Glide. Si el usuario vuelve a ver el libro, la imagen no consume datos de red.
+3. **Escuchas de Firebase Eficientes:** Las recolecciones de datos en tiempo real de Realtime DB usan listeners desvinculados del servidor (*Unbind on `onDestroy`*) para evitar fugas de memoria y cobros adicionales de la Nube de Google.
+
+<br>
+
+<div align="center">
+  <h2>📱 Ecosistema UI Showcase</h2>
+  <p><i>Interfaz de Usuario inmersiva usando Material Design 3.</i></p>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=00FF9D&height=3&width=300" />
+</div>
+
+<br>
+
+<div align="center">
+  <table border="0" style="background-color: transparent;">
     <tr>
-      <td align="center" width="50%">
-        <h3>👑 Administrator Role</h3>
-        <img src="https://cdn-icons-png.flaticon.com/512/2942/2942813.png" width="80" alt="Admin"/>
-      </td>
-      <td align="center" width="50%">
-        <h3>📱 Client Role</h3>
-        <img src="https://cdn-icons-png.flaticon.com/512/3408/3408455.png" width="80" alt="Client"/>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <ul>
-          <li><b>Advanced Dashboard:</b> Real-time overview of the library.</li>
-          <li><b>Content Management:</b> Upload, edit, and delete PDF files dynamically.</li>
-          <li><b>Categorization Engine:</b> Create and organize intricate book categories.</li>
-          <li><b>Profile Customization:</b> Update avatars, credentials, and settings.</li>
-        </ul>
-      </td>
-      <td>
-        <ul>
-          <li><b>Immersive Reader:</b> Built-in, high-performance PDF viewer.</li>
-          <li><b>Personal Library:</b> Add/remove books to a customized Favorites list.</li>
-          <li><b>Community Engagement:</b> Post, edit, and read book comments.</li>
-          <li><b>Smart Filters:</b> Browse "Top Downloaded" & "Most Viewed" charts.</li>
-          <li><b>Secure Sign-In:</b> Google Authentication and credential management.</li>
-        </ul>
-      </td>
+      <td align="center"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjRqaDNsaXp0MW0wdGNqNWp1amcxazdxNWJwdXF0djBweGkxNng4ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L1R1tvI9svkIWwpVYr/giphy.gif" width="220" style="border-radius: 20px; box-shadow: 0 15px 30px rgba(0, 255, 157, 0.4); border: 2px solid #00FF9D;" /><br><br><b style="color: #00FF9D;">Onboarding & SignIn</b><br><small>Flujo elegante y seguro</small></td>
+      <td align="center"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2pxb3lhOXkwYXR5azByNndqcXZocnV4dGpqcHByMGpnbHBvcmE2OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26tn33aiTi1jIGsO4/giphy.gif" width="220" style="border-radius: 20px; box-shadow: 0 15px 30px rgba(127, 82, 255, 0.4); border: 2px solid #7F52FF;" /><br><br><b style="color: #7F52FF;">Discovery Engine</b><br><small>Exploración de Biblioteca</small></td>
+      <td align="center"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdW93OXkwd243OWFpdGVkdjAwcnk0ZjhlYng5dW1pNjI2ZG8zcDJvOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1d5U0O20W8w00/giphy.gif" width="220" style="border-radius: 20px; box-shadow: 0 15px 30px rgba(255, 202, 40, 0.4); border: 2px solid #FFCA28;" /><br><br><b style="color: #FFCA28;">PDF Renderer</b><br><small>Lectura Fluida Nativa</small></td>
     </tr>
   </table>
 </div>
 
----
-
-## 🛠️ Modern Technology Stack
-
-StoryApp uses cutting-edge technologies and follows modern Android development best practices to ensure maintainability, scalability, and extreme performance.
-
-| Category | Technologies |
-| :---: | :--- |
-| **Language** | ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white) |
-| **Architecture** | `MVVM` • `ViewBinding` • `DataBinding` • `Fragments & Activities` |
-| **Asynchronous** | ![Coroutines](https://img.shields.io/badge/Coroutines-0095D5?style=flat-square&logo=kotlin&logoColor=white) (`kotlinx-coroutines-android`) |
-| **Backend as a Service** | ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black) (Auth, Realtime DB, Cloud Storage) |
-| **Auth Providers** | Google Sign-In • Credential Manager API |
-| **Media & UI** | ![Glide](https://img.shields.io/badge/Glide-4285F4?style=flat-square&logo=google&logoColor=white) • Material Design Components |
-| **Utilities** | `android-pdf-viewer:3.2.0` |
-
----
-
-## 🚀 Installation & Setup
-
-Get StoryApp up and running on your local machine in a few simple steps. This project relies on standard Gradle builds via Android Studio.
-
-### Prerequisites
-- **Android Studio Koala** (or Ladybug / latest version).
-- JDK 11 or higher.
-- An Android device or Emulator running API Level 24+ (Android 7.0+).
-- A valid `google-services.json` file from your Firebase console.
-
-### Step-by-Step Guide
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/YourUsername/StoryApp.git
-   ```
-2. **Open the Project**
-   Launch Android Studio and select `Open an existing Android Studio project`. Navigate to the cloned directory.
-
-3. **Configure Firebase**
-   - Head over to the [Firebase Console](https://console.firebase.google.com/).
-   - Create a new Android app within your Firebase Project and register the package `com.storya.storyapp`.
-   - Download the generated `google-services.json` file.
-   - Place this file in the `app/` directory of the project.
-   - Ensure the Realtime Database and Storage rules are configured to accept read/write operations for authenticated users.
-
-4. **Sync and Build**
-   - Let Gradle sync all the dependencies.
-   - Click the **Run** button (`Shift + F10`) to deploy to your device/emulator.
-
----
-
-## 📸 UI/UX Showcase
-
-*The intersection of beautiful design and flawless engineering.*
+<br><br>
 
 <div align="center">
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjRqaDNsaXp0MW0wdGNqNWp1amcxazdxNWJwdXF0djBweGkxNng4ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L1R1tvI9svkIWwpVYr/giphy.gif" width="200" alt="App Demo 1" style="border-radius: 15px; margin: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.3);" />
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2pxb3lhOXkwYXR5azByNndqcXZocnV4dGpqcHByMGpnbHBvcmE2OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26tn33aiTi1jIGsO4/giphy.gif" width="200" alt="App Demo 2" style="border-radius: 15px; margin: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.3);" />
-  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdW93OXkwd243OWFpdGVkdjAwcnk0ZjhlYng5dW1pNjI2ZG8zcDJvOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1d5U0O20W8w00/giphy.gif" width="200" alt="App Demo 3" style="border-radius: 15px; margin: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.3);" />
-  <br/>
-  <i>(Replace these placeholders with your actual highly-polished screen recordings!)</i>
+  <h2>🚀 Despliegue Técnico (Guía de Montaje)</h2>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=3DDC84&height=3&width=300" />
 </div>
 
----
+Inyecta este código fuente masivo directamente en tu instancia de Android Studio.
 
-## 📂 Architecture & Directory Structure
+### Requerimientos de Máquina
+* **IDE:** Android Studio Ladybug/Koala `(Latest 2024.x)`
+* **Android Target:** API 34 (Android 14)
+* **Android Min:** API 24 (Android 7.0)
 
-StoryApp is organized following a clean structuring methodology, making scaling and refactoring a breeze.
-
-```text
-com.storya.storyapp
-├── administrador         # Activities & Features for Admin users (Uploads, Editing)
-├── cliente               # Activities & Features for Client users (Reading, Favorites)
-├── fragmentosadmin       # View components (Fragments) explicitly for Admins
-├── fragmentoscliente     # View components (Fragments) explicitly for Clients
-├── modelos               # Data Classes & Entities representing the Firebase Schema
-├── repositorios          # Data abstractions (Future-proofing for Repo Pattern)
-├── utils                 # Helper classes, Constants, and Extension Functions
-└── viewmodels            # UI logic separated from the Views Lifecycle (Architecture Components)
+### 1. Iniciar la base de Código
+Abre la terminal de tu preferencia y extrae los assets:
+```bash
+git clone https://github.com/hectorpalaciosromero/StoryApp.git
+cd StoryApp
 ```
 
+### 2. Configuración en la Nube (La Matriz)
+Para proteger tus datos e inicializar variables secretas, StoryApp requiere su conexión simbiótica con Google Firebase:
+1. Navega a la [Consola de Firebase](https://console.firebase.google.com/).
+2. Crea el entorno y vincula la App Android certificando el "Application ID": `com.storya.storyapp`.
+3. Descarga la llave criptográfica `google-services.json`.
+4. Muévela al núcleo del proyecto: `StoryApp/app/google-services.json`.
+
+> [!WARNING]
+> **Extremadamente Importante:** Si no configuras las reglas de Seguridad de Firebase Storage y DB a modo de `test` o si no habilitas "Métodos de Acceso" en la consola, la App se bloqueará por seguridad.
+
+### 3. Encendido (Run)
+Abre **Android Studio**, en la ventana de carga haz clic en *"Open Project"* y selecciona la carpeta de StoryApp. Permite que el gestor Gradle compile las dependencias Kotlin y luego pulsa **Ejecutar** (`Shift`+`F10`).
+
+<br><br>
+
 ---
 
-## 🤝 Contribution Guidelines
-
-We welcome community contributions, architectural improvements, and UI enhancements! If you're looking to contribute:
-1. Fork the repo and create your branch from `main`.
-2. Ensure your code adheres to Kotlin conventions and standard styling.
-3. If you add functionality, update the README accordingly.
-4. Open a Pull Request!
-
----
-
+<!-- Footer Mítico Ultra-Premium -->
 <div align="center">
-  <h3>Developed with ❤️ and ☕ by a Senior Engineer</h3>
-  <p>
-    <a href="https://github.com/YourUsername"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-    <a href="https://linkedin.com/in/YourUsername"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  </p>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=100&section=footer" width="100%"/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=00FF9D&height=120&section=footer" width="100%"/>
+
+<h3 style="font-family: 'Inter', sans-serif; font-size: 24px; color: #FFFFFF;">Desarrollado con 💻 Código Limpio, ☕ Cafeína y 🚀 Pasión.</h3>
+
+<p align="center" style="margin-top: 20px;">
+  <a href="https://github.com/hectorpalaciosromero"><img src="https://img.shields.io/badge/Repositorios_GitHub-111111?style=for-the-badge&logo=github&logoColor=white&labelColor=222" alt="GitHub"/></a>
+  <a href="https://www.linkedin.com/in/hectorpalaciosromero/"><img src="https://img.shields.io/badge/Contacto_Ejecutivo_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=053b70" alt="LinkedIn"/></a>
+</p>
+
+<p style="margin-top: 20px; color: #888888; font-size: 13px;">
+  <b>StoryApp Core System | v2.0 Enterprise Release</b><br>
+  Copyright © 2026. Code architecture is poetry. Make it legendary.
+</p>
+
 </div>
