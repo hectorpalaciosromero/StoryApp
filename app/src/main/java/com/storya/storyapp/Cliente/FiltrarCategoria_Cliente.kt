@@ -1,9 +1,9 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.widget.Filter
 import android.widget.Filter.FilterResults
 import com.storya.storyapp.administrador.AdaptadorCategoria
-import com.storya.storyapp.Modelos.ModeloCategoria
+import com.storya.storyapp.modelos.ModeloCategoria
 
 class FiltrarCategoria_Cliente : Filter{
     private val adaptadorCategoriaCliente: AdaptadorCategoria_Cliente

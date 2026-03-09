@@ -1,4 +1,4 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,10 +8,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
-import com.storya.storyapp.Elegir_rol
-import com.storya.storyapp.Fragmentos_Cliente.Fragment_cliente_cuenta
-import com.storya.storyapp.Fragmentos_Cliente.Fragment_cliente_dashboard
-import com.storya.storyapp.Fragmentos_Cliente.Fragment_cliente_favoritos
+import com.storya.storyapp.ElegirRol
+import com.storya.storyapp.fragmentoscliente.Fragment_cliente_cuenta
+import com.storya.storyapp.fragmentoscliente.Fragment_cliente_dashboard
+import com.storya.storyapp.fragmentoscliente.Fragment_cliente_favoritos
 import com.storya.storyapp.R
 import com.storya.storyapp.databinding.ActivityMainClienteBinding
 
@@ -65,7 +65,7 @@ class MainActivityCliente : AppCompatActivity() {
     private fun comprobarSesion() {
         val firebaseUser = firebaseAuth.currentUser
         if (firebaseUser == null) {
-            startActivity(Intent(this, Elegir_rol::class.java))
+            startActivity(Intent(this, ElegirRol::class.java))
             finishAffinity()
         } else {
             Toast.makeText(

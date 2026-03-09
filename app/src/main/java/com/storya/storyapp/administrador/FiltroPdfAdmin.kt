@@ -1,7 +1,7 @@
 package com.storya.storyapp.administrador
 
 import android.widget.Filter
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 
 class FiltroPdfAdmin : Filter {
 

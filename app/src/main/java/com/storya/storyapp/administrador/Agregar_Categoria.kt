@@ -6,14 +6,14 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
-import com.storya.storyapp.Modelos.ModeloCategoria
+import com.storya.storyapp.modelos.ModeloCategoria
 import com.storya.storyapp.databinding.ActivityAgregarCategoriaBinding
 
 class Agregar_Categoria : AppCompatActivity() {
 
     private lateinit var binding: ActivityAgregarCategoriaBinding
     private lateinit var firebaseAuth: FirebaseAuth
-    private lateinit var progressDialog: AlertDialog
+    private lateinit var CustomProgressDialog: AlertDialog
 
     private var categoria = ""
 
@@ -24,7 +24,7 @@ class Agregar_Categoria : AppCompatActivity() {
 
         firebaseAuth = FirebaseAuth.getInstance()
 
-        progressDialog = AlertDialog.Builder(this)
+        CustomProgressDialog = AlertDialog.Builder(this)
             .setTitle("Espere por favor...")
             .setView(com.storya.storyapp.R.layout.dialog_progress)
             .setCancelable(false)
@@ -49,8 +49,8 @@ class Agregar_Categoria : AppCompatActivity() {
     }
 
     private fun agregarCategoriaBD() {
-        progressDialog.setMessage("Agregando categoría...")
-        progressDialog.show()
+        CustomProgressDialog.setMessage("Agregando categoría...")
+        CustomProgressDialog.show()
 
         val tiempo = System.currentTimeMillis().toString()
 
@@ -66,7 +66,7 @@ class Agregar_Categoria : AppCompatActivity() {
         ref.child(tiempo)
             .setValue(modelo)
             .addOnSuccessListener {
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(applicationContext, "Categoría agregada correctamente", Toast.LENGTH_SHORT).show()
                 binding.EtCategoria.setText("")
 
@@ -74,7 +74,7 @@ class Agregar_Categoria : AppCompatActivity() {
                 finish()
             }
             .addOnFailureListener { e ->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(applicationContext, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
     }

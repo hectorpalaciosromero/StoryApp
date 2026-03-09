@@ -1,4 +1,4 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.content.Context
 import android.content.Intent
@@ -14,12 +14,10 @@ import com.storya.storyapp.administrador.ActualizarLibro
 import com.storya.storyapp.administrador.AdaptadorPdfAdmin
 import com.storya.storyapp.administrador.FiltroPdfAdmin
 import com.storya.storyapp.administrador.MisFunciones
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 import com.storya.storyapp.databinding.ItemLibroAdminBinding
 
 class AdaptadorPdfCliente : RecyclerView.Adapter<AdaptadorPdfCliente.HolderPdfCliente>, Filterable {
-
-    private lateinit var binding: ItemLibroAdminBinding
 
     private var m_context : Context
     public var pdfArrayList : ArrayList<Modelopdf>
@@ -39,8 +37,8 @@ class AdaptadorPdfCliente : RecyclerView.Adapter<AdaptadorPdfCliente.HolderPdfCl
         parent: ViewGroup,
         viewType: Int
     ): HolderPdfCliente {
-        binding = ItemLibroAdminBinding.inflate(LayoutInflater.from(m_context), parent, false)
-        return HolderPdfCliente(binding.root)
+        val binding = ItemLibroAdminBinding.inflate(LayoutInflater.from(m_context), parent, false)
+        return HolderPdfCliente(binding)
 
     }
 
@@ -67,7 +65,7 @@ class AdaptadorPdfCliente : RecyclerView.Adapter<AdaptadorPdfCliente.HolderPdfCl
         MisFunciones.CargarTamanioPdf(pdfUrl, titulo, holder.Txt_tamanio_libro_admin)
 
         holder.itemView.setOnClickListener {
-            val intent = Intent(m_context, DetalleLibro_Cliente::class.java)
+            val intent = Intent(m_context, DetalleLibroCliente::class.java)
             intent.putExtra("idLibro", pdfid)
             m_context.startActivity(intent)
         }
@@ -89,7 +87,7 @@ class AdaptadorPdfCliente : RecyclerView.Adapter<AdaptadorPdfCliente.HolderPdfCl
     }
 
 
-    inner class HolderPdfCliente (itemView: View) : RecyclerView.ViewHolder(itemView){
+    inner class HolderPdfCliente (val binding: ItemLibroAdminBinding) : RecyclerView.ViewHolder(binding.root){
 
         val VisualizadorPDF = binding.VisualizadorPDF
         val progressBar = binding.progressBar

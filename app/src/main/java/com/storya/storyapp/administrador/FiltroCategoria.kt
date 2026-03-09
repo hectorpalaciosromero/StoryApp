@@ -1,7 +1,7 @@
 package com.storya.storyapp.administrador
 
 import android.widget.Filter
-import com.storya.storyapp.Modelos.ModeloCategoria
+import com.storya.storyapp.modelos.ModeloCategoria
 
 class FiltroCategoria(
     private val adaptadorCategoria: AdaptadorCategoria,

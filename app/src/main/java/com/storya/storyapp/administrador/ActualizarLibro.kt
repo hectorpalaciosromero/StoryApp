@@ -1,6 +1,6 @@
 package com.storya.storyapp.administrador
 
-import android.app.ProgressDialog
+import com.storya.storyapp.CustomProgressDialog
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -20,7 +20,7 @@ class ActualizarLibro : AppCompatActivity() {
 
     private var idLibro = ""
 
-    private lateinit var progressDialog: ProgressDialog
+    private lateinit var CustomProgressDialog: CustomProgressDialog
 
 
     private lateinit var catTituloArrayList : ArrayList<String>
@@ -36,9 +36,9 @@ class ActualizarLibro : AppCompatActivity() {
 
         idLibro = intent.getStringExtra("idLibro")!!
 
-        progressDialog = ProgressDialog(this)
-        progressDialog.setTitle("Espere por favor")
-        progressDialog.setCanceledOnTouchOutside(false)
+        CustomProgressDialog = CustomProgressDialog(this)
+        CustomProgressDialog.setTitle("Espere por favor")
+        CustomProgressDialog.setCanceledOnTouchOutside(false)
 
 
         cargarCategorias()
@@ -120,8 +120,8 @@ class ActualizarLibro : AppCompatActivity() {
     }
 
     private fun actualizarInformacion() {
-        progressDialog.setMessage("Actualizando libro")
-        progressDialog.show()
+        CustomProgressDialog.setMessage("Actualizando libro")
+        CustomProgressDialog.show()
 
         val hashMap = HashMap<String, Any>()
         hashMap["titulo"] = "$titulo"
@@ -132,11 +132,11 @@ class ActualizarLibro : AppCompatActivity() {
         ref.child(idLibro)
             .updateChildren(hashMap)
             .addOnSuccessListener {
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(this, "La actualización fue exitosa", Toast.LENGTH_SHORT).show()
             }
             .addOnFailureListener { e ->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(this, "La actualización falló debido a ${e.message}", Toast.LENGTH_SHORT).show()
 
             }

@@ -11,7 +11,7 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 import com.storya.storyapp.R
 import com.storya.storyapp.databinding.ActivityListaPdfAdminBinding
 

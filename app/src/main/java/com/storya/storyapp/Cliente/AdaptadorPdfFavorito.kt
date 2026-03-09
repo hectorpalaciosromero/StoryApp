@@ -1,4 +1,4 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.content.Context
 import android.content.Intent
@@ -11,16 +11,13 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import com.storya.storyapp.administrador.MisFunciones
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 import com.storya.storyapp.databinding.ItemLibroFavoritoBinding
 
 class AdaptadorPdfFavorito : RecyclerView.Adapter<AdaptadorPdfFavorito.HolderPdfFavorito> {
 
     private val context : Context
     private var arraylistLibros : ArrayList<Modelopdf>
-    private lateinit var binding : ItemLibroFavoritoBinding
-
-
 
     constructor(context: Context, arraylistLibros: ArrayList<Modelopdf>) {
         this.context = context
@@ -31,8 +28,8 @@ class AdaptadorPdfFavorito : RecyclerView.Adapter<AdaptadorPdfFavorito.HolderPdf
         parent: ViewGroup,
         viewType: Int
     ): HolderPdfFavorito {
-        binding = ItemLibroFavoritoBinding.inflate(LayoutInflater.from(context), parent, false)
-        return HolderPdfFavorito(binding.root)
+        val binding = ItemLibroFavoritoBinding.inflate(LayoutInflater.from(context), parent, false)
+        return HolderPdfFavorito(binding)
     }
 
     override fun onBindViewHolder(
@@ -43,7 +40,7 @@ class AdaptadorPdfFavorito : RecyclerView.Adapter<AdaptadorPdfFavorito.HolderPdf
         cargarDetalleLibro(modelo, holder)
 
         holder.itemView.setOnClickListener {
-            val intent = Intent(context, DetalleLibro_Cliente::class.java)
+            val intent = Intent(context, DetalleLibroCliente::class.java)
             intent.putExtra("idLibro", modelo.id)
             context.startActivity(intent)
         }
@@ -109,7 +106,7 @@ class AdaptadorPdfFavorito : RecyclerView.Adapter<AdaptadorPdfFavorito.HolderPdf
         return arraylistLibros.size
     }
 
-    inner class HolderPdfFavorito(itemView: View) : RecyclerView.ViewHolder(itemView){
+    inner class HolderPdfFavorito(val binding: ItemLibroFavoritoBinding) : RecyclerView.ViewHolder(binding.root){
         val visualizadorPdf = binding.VisualizadorPDF
         val progressBar = binding.progressBar
         val titulo = binding.TxtTituloLibroItem

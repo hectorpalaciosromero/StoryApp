@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="5dp"
-    tools:context=".Cliente.TopDescargados">
+    tools:context=".cliente.TopDescargados">
     
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/Rv_top_descargados"

@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "425275294381",
-    "project_id": "appkotlinlibros",
-    "storage_bucket": "appkotlinlibros.firebasestorage.app"
+    "project_number": "66016170965",
+    "firebase_url": "https://storyapp-64887-default-rtdb.firebaseio.com",
+    "project_id": "storyapp-64887",
+    "storage_bucket": "storyapp-64887.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:425275294381:android:f657cce8df2b4be9e47c24",
+        "mobilesdk_app_id": "1:66016170965:android:c84537652258ea935fa35c",
         "android_client_info": {
           "package_name": "com.storya.storyapp"
         }
@@ -15,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDpqYIIPbRXXZg1m9VobKOq7HJlmQm1QwQ"
+          "current_key": "AIzaSyD8FF-2mVtRbrWIV6iDDVpkNiPH5a5H9yA"
         }
       ],
       "services": {

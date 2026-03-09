@@ -3,7 +3,7 @@ package com.storya.storyapp.administrador
 import android.content.pm.PackageManager
 import android.Manifest
 import androidx.core.content.ContextCompat
-import android.app.ProgressDialog
+import com.storya.storyapp.CustomProgressDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -14,14 +14,14 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 import com.google.firebase.storage.FirebaseStorage
-import com.storya.storyapp.Modelos.ModeloCategoria
+import com.storya.storyapp.modelos.ModeloCategoria
 import com.storya.storyapp.databinding.ActivityAgregarPdfBinding
 
 class Agregar_Pdf : AppCompatActivity() {
 
     private lateinit var binding: ActivityAgregarPdfBinding
     private lateinit var firebaseAuth: FirebaseAuth
-    private lateinit var progressDialog: ProgressDialog
+    private lateinit var CustomProgressDialog: CustomProgressDialog
     private lateinit var categoriaArrayList: ArrayList<ModeloCategoria>
     private var pdfUri: Uri? = null
 
@@ -31,7 +31,7 @@ class Agregar_Pdf : AppCompatActivity() {
         setContentView(binding.root)
 
         firebaseAuth = FirebaseAuth.getInstance()
-        progressDialog = ProgressDialog(this).apply {
+        CustomProgressDialog = CustomProgressDialog(this).apply {
             setTitle("Espere por favor")
             setCanceledOnTouchOutside(false)
         }
@@ -40,12 +40,7 @@ class Agregar_Pdf : AppCompatActivity() {
 
         binding.IbRegresar.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
         binding.AdjuntarPdfIb.setOnClickListener {
-            if (ContextCompat.checkSelfPermission(this@Agregar_Pdf,
-                Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-                ElegirPdf()
-            }else{
-                SolicitudPermisoAccederArchivos.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
-            }
+            ElegirPdf()
         }
 
         binding.TvCategoriaLibro.setOnClickListener { SeleccionarCat() }
@@ -71,26 +66,43 @@ class Agregar_Pdf : AppCompatActivity() {
     }
 
     private fun SubirPdfStore() {
-        progressDialog.setMessage("Subiendo PDF...")
-        progressDialog.show()
+        CustomProgressDialog.setMessage("Subiendo PDF...")
+        CustomProgressDialog.show()
 
         val tiempo = System.currentTimeMillis()
-        val ruta_libro = "Libros/$tiempo"
+        // Añadimos extensión .pdf explícitamente para evitar rechazos en Storage
+        val ruta_libro = "Libros/$tiempo.pdf"
         val storageReference = FirebaseStorage.getInstance().getReference(ruta_libro)
-        storageReference.putFile(pdfUri!!)
-            .addOnSuccessListener { tarea ->
-                tarea.storage.downloadUrl.addOnSuccessListener { uri ->
-                    SubirPdfDB(uri.toString(), tiempo)
+        
+        try {
+            // Validar que el archivo se pueda leer localmente antes de pasarlo a Firebase
+            val resolver = applicationContext.contentResolver
+            val stream = resolver.openInputStream(pdfUri!!)
+            stream?.close()
+            
+            // Forzar el MimeType a application/pdf
+            val metadata = com.google.firebase.storage.StorageMetadata.Builder()
+                .setContentType("application/pdf")
+                .build()
+
+            storageReference.putFile(pdfUri!!, metadata)
+                .addOnSuccessListener { tarea ->
+                    tarea.storage.downloadUrl.addOnSuccessListener { uri ->
+                        SubirPdfDB(uri.toString(), tiempo)
+                    }
                 }
-            }
-            .addOnFailureListener { e ->
-                progressDialog.dismiss()
-                Toast.makeText(this, "Error al subir PDF: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
+                .addOnFailureListener { e ->
+                    CustomProgressDialog.dismiss()
+                    Toast.makeText(this, "Error al subir PDF a Storage: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+        } catch (e: Exception) {
+            CustomProgressDialog.dismiss()
+            Toast.makeText(this, "No se pudo preparar el archivo local (¿está en la nube?): ${e.message}", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun SubirPdfDB(urlPdfSubido: String, tiempo: Long) {
-        progressDialog.setMessage("Guardando en la base de datos...")
+        CustomProgressDialog.setMessage("Guardando en la base de datos...")
 
         val uid = firebaseAuth.uid ?: ""
         val hashMap = hashMapOf(
@@ -108,7 +120,7 @@ class Agregar_Pdf : AppCompatActivity() {
         val ref = FirebaseDatabase.getInstance().getReference("Libros")
         ref.child("$tiempo").setValue(hashMap)
             .addOnSuccessListener {
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(this, "Libro subido con éxito", Toast.LENGTH_SHORT).show()
                 binding.EtTituloLibro.text.clear()
                 binding.EtDescripcionLibro.text.clear()
@@ -116,7 +128,7 @@ class Agregar_Pdf : AppCompatActivity() {
                 pdfUri = null
             }
             .addOnFailureListener { e ->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(this, "Error al guardar en BD: ${e.message}", Toast.LENGTH_SHORT).show()
             }
     }
@@ -169,20 +181,5 @@ class Agregar_Pdf : AppCompatActivity() {
             Toast.makeText(this, "Cancelado", Toast.LENGTH_SHORT).show()
         }
     }
-
-    private val SolicitudPermisoAccederArchivos =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {Permiso->
-            if (Permiso){
-                //Si el permiso fue consedido
-                ElegirPdf()
-            }else {
-                //Si el permiso no fue consedido
-                Toast.makeText(
-                    this, "El permiso para acceder al gestor de archivos no ha sido concedido",
-                    Toast.LENGTH_SHORT).show()
-
-            }
-
-        }
 
 }

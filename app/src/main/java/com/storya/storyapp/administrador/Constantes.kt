@@ -2,5 +2,5 @@ package com.storya.storyapp.administrador
 
 object Constantes {
 
-    const val Maximo_bytes_pdf : Long = 50000000 //50MB
+    const val Maximo_bytes_pdf : Long = 104857600 //100MB
 }

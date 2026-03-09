@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:padding="10dp"
     android:layout_height="match_parent"
-    tools:context=".Fragmentos_Admin.Fragment_admin_cuenta">
+    tools:context=".fragmentosadmin.Fragment_admin_cuenta">
 
     <RelativeLayout
         android:layout_width="match_parent"

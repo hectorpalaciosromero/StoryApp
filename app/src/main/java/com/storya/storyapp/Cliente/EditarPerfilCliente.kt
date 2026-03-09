@@ -1,7 +1,7 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.app.Activity
-import android.app.ProgressDialog
+import com.storya.storyapp.CustomProgressDialog
 import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -34,7 +34,7 @@ class EditarPerfilCliente : AppCompatActivity() {
 
     private lateinit var binding : ActivityEditarPerfilClienteBinding
     private lateinit var  firebaseAuth: FirebaseAuth
-    private lateinit var progressDialog: ProgressDialog
+    private lateinit var CustomProgressDialog: CustomProgressDialog
 
     private var imagenUri: Uri? = null
 
@@ -45,9 +45,9 @@ class EditarPerfilCliente : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
 
-        progressDialog = ProgressDialog(this)
-        progressDialog.setTitle("Espere por favor")
-        progressDialog.setCanceledOnTouchOutside(false)
+        CustomProgressDialog = CustomProgressDialog(this)
+        CustomProgressDialog.setTitle("Espere por favor")
+        CustomProgressDialog.setCanceledOnTouchOutside(false)
 
 
         firebaseAuth = FirebaseAuth.getInstance()
@@ -84,7 +84,7 @@ class EditarPerfilCliente : AppCompatActivity() {
     }
 
     private fun actualizarInformacion() {
-        progressDialog.setMessage("Actualizando informacion")
+        CustomProgressDialog.setMessage("Actualizando informacion")
         val hashMap : HashMap<String, Any> = HashMap()
         hashMap["nombres"] = "$nombres"
         hashMap["edad"] = "$edad"
@@ -93,11 +93,11 @@ class EditarPerfilCliente : AppCompatActivity() {
         ref.child(firebaseAuth.uid!!)
             .updateChildren(hashMap)
             .addOnSuccessListener {
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(this, "Se actualizó la información", Toast.LENGTH_SHORT).show()
             }
             .addOnFailureListener {e->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(this, "No se realizó la actualización debido a ${e.message}", Toast.LENGTH_SHORT).show()
 
             }
@@ -233,8 +233,8 @@ class EditarPerfilCliente : AppCompatActivity() {
     )
 
     private fun subirImagenStorage() {
-        progressDialog.setMessage("Subiendo imagen...")
-        progressDialog.show()
+        CustomProgressDialog.setMessage("Subiendo imagen...")
+        CustomProgressDialog.show()
 
         val rutaImagen = "ImagenesPerfilAdministradores/${firebaseAuth.uid}"
         val ref = FirebaseStorage.getInstance().getReference(rutaImagen)
@@ -248,13 +248,13 @@ class EditarPerfilCliente : AppCompatActivity() {
 
             }
             .addOnFailureListener { e ->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(applicationContext, "${e.message}", Toast.LENGTH_SHORT).show()
             }
     }
 
     private fun subirImagenDatabase(urlImagen : String) {
-        progressDialog.setMessage("Actualizando Imagen")
+        CustomProgressDialog.setMessage("Actualizando Imagen")
 
         val hashMap : HashMap<String, Any> = HashMap()
         if(imagenUri != null) {
@@ -265,11 +265,11 @@ class EditarPerfilCliente : AppCompatActivity() {
         ref.child(firebaseAuth.uid!!)
             .updateChildren(hashMap)
             .addOnSuccessListener {
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(applicationContext, "Su imagen se ha actualizado", Toast.LENGTH_SHORT).show()
 
             } .addOnFailureListener {e->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(applicationContext, "${e.message}", Toast.LENGTH_SHORT).show()
             }
     }

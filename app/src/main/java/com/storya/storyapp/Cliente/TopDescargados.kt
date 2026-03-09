@@ -1,4 +1,4 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -10,7 +10,7 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import com.storya.storyapp.R
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 import com.storya.storyapp.databinding.ActivityTopDescargadosBinding
 
 class TopDescargados : AppCompatActivity() {

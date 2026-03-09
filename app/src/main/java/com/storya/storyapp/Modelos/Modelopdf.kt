@@ -1,4 +1,4 @@
-package com.storya.storyapp.Modelos
+package com.storya.storyapp.modelos
 
 class Modelopdf {
     var uid : String = ""

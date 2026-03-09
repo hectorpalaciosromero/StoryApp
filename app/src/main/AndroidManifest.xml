@@ -25,16 +25,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StoryApp">
         <activity
-            android:name=".Cliente.EditarPerfilCliente"
+            android:name=".cliente.EditarPerfilCliente"
             android:exported="false" />
         <activity
-            android:name=".Cliente.TopDescargados"
+            android:name=".cliente.TopDescargados"
             android:exported="false" />
         <activity
-            android:name=".Cliente.TopVistos"
+            android:name=".cliente.TopVistos"
             android:exported="false" />
         <activity
-            android:name=".Cliente.DetalleLibro_Cliente"
+            android:name=".cliente.DetalleLibroCliente"
             android:exported="false" />
         <activity
             android:name=".LeerLibro"
@@ -46,7 +46,7 @@
             android:name=".administrador.EditarPerfilAdmin"
             android:exported="false" />
         <activity
-            android:name=".Cliente.ListaPdfCliente"
+            android:name=".cliente.ListaPdfCliente"
             android:exported="false" />
         <activity
             android:name=".administrador.ActualizarLibro"
@@ -55,11 +55,11 @@
             android:name=".administrador.ListaPdfAdmin"
             android:exported="false" />
         <activity
-            android:name=".Cliente.Login_Cliente"
+            android:name=".cliente.LoginCliente"
             android:exported="false"
             android:theme="@style/Theme.StoryApp" />
         <activity
-            android:name=".Cliente.MainActivityCliente"
+            android:name=".cliente.MainActivityCliente"
             android:exported="false" />
         <activity
             android:name=".administrador.Agregar_Pdf"
@@ -68,16 +68,16 @@
             android:name=".administrador.Agregar_Categoria"
             android:exported="false" />
         <activity
-            android:name=".administrador.Login_Admin"
+            android:name=".administrador.LoginAdmin"
             android:exported="false" />
         <activity
             android:name=".administrador.Registrar_Admin"
             android:exported="false" />
         <activity
-            android:name=".Cliente.Registro_Cliente"
+            android:name=".cliente.RegistroCliente"
             android:exported="false" />
         <activity
-            android:name=".Elegir_rol"
+            android:name=".ElegirRol"
             android:exported="false" />
         <activity
             android:name=".Bienvenida"

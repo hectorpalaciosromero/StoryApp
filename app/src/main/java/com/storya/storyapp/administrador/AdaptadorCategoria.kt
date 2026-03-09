@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.database.FirebaseDatabase
 import com.storya.storyapp.databinding.ItemCategoriaAdminBinding
 import android.util.Log
-import com.storya.storyapp.Modelos.ModeloCategoria
+import com.storya.storyapp.modelos.ModeloCategoria
 
 class AdaptadorCategoria(
     private val mContext: Context,

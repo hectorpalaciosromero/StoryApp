@@ -1,4 +1,4 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.app.AlertDialog
 import android.content.Context
@@ -9,9 +9,11 @@ import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.firebase.database.*
-import com.storya.storyapp.Modelos.ModeloComentario
+import com.storya.storyapp.modelos.ModeloComentario
 import com.storya.storyapp.R
 import com.storya.storyapp.administrador.MisFunciones
+
+import com.storya.storyapp.databinding.ItemComentarioBinding
 
 class AdaptadorComentario(
     val context: Context,
@@ -19,8 +21,8 @@ class AdaptadorComentario(
 ) : RecyclerView.Adapter<AdaptadorComentario.HolderComentario>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HolderComentario {
-        val view = LayoutInflater.from(context).inflate(R.layout.item_comentario, parent, false)
-        return HolderComentario(view)
+        val binding = ItemComentarioBinding.inflate(LayoutInflater.from(context), parent, false)
+        return HolderComentario(binding)
     }
 
     override fun getItemCount(): Int {
@@ -104,10 +106,10 @@ class AdaptadorComentario(
             })
     }
 
-    inner class HolderComentario(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val ivImgPerfil = itemView.findViewById<androidx.appcompat.widget.AppCompatImageView>(R.id.iv_img_perfil)
-        val tvNombresC = itemView.findViewById<android.widget.TextView>(R.id.Tv_nombres_c)
-        val tvFechaC = itemView.findViewById<android.widget.TextView>(R.id.Tv_fecha_c)
-        val tvComentarioC = itemView.findViewById<android.widget.TextView>(R.id.Tv_comentario_c)
+    inner class HolderComentario(val binding: ItemComentarioBinding) : RecyclerView.ViewHolder(binding.root) {
+        val ivImgPerfil = binding.ivImgPerfil
+        val tvNombresC = binding.TvNombresC
+        val tvFechaC = binding.TvFechaC
+        val tvComentarioC = binding.TvComentarioC
     }
 }

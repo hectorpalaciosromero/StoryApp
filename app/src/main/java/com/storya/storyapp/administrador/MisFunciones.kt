@@ -13,9 +13,10 @@ import com.google.firebase.database.ValueEventListener
 import com.google.firebase.storage.FirebaseStorage
 import java.util.Calendar
 import java.util.Locale
-import android.app.ProgressDialog
+import com.storya.storyapp.CustomProgressDialog
 import android.content.Context
 import android.widget.Toast
+import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 
 class MisFunciones : Application() {
@@ -55,7 +56,8 @@ class MisFunciones : Application() {
 
                 }
                 .addOnFailureListener { e->
-
+                    Log.e("FirebaseStorage", "Fallo obteniendo tamaño: ${e.message}")
+                    tamanio.text = "Error"
                 }
         }
 
@@ -84,7 +86,9 @@ class MisFunciones : Application() {
 
                 }
                 .addOnFailureListener { e ->
-
+                    Log.e("FirebaseStorage", "Fallo obteniendo bytes del PDF: ${e.message}")
+                    // Si falla la descarga desde Firebase, ocultamos la barra
+                    progressBar.visibility = View.INVISIBLE
                 }
         }
 
@@ -104,11 +108,11 @@ class MisFunciones : Application() {
         }
 
         fun EliminarLibro(context: Context, idLibro: String, urlLibro: String, tituloLibro: String){
-            val progressDialog = ProgressDialog(context)
-            progressDialog.setTitle("Espere por favor")
-            progressDialog.setMessage("Eliminando $tituloLibro")
-            progressDialog.setCanceledOnTouchOutside(false)
-            progressDialog.show()
+            val CustomProgressDialog = CustomProgressDialog(context)
+            CustomProgressDialog.setTitle("Espere por favor")
+            CustomProgressDialog.setMessage("Eliminando $tituloLibro")
+            CustomProgressDialog.setCanceledOnTouchOutside(false)
+            CustomProgressDialog.show()
 
             val storageReference = FirebaseStorage.getInstance().getReferenceFromUrl(urlLibro)
             storageReference.delete()
@@ -117,16 +121,16 @@ class MisFunciones : Application() {
                     ref.child(idLibro)
                         .removeValue()
                         .addOnSuccessListener {
-                            progressDialog.dismiss()
+                            CustomProgressDialog.dismiss()
                             Toast.makeText(context, "El libro se ha eliminado correctamente", Toast.LENGTH_SHORT).show()
                         }
                         .addOnFailureListener {e->
-                            progressDialog.dismiss()
+                            CustomProgressDialog.dismiss()
                             Toast.makeText(context, "Fallo la eliminacion debido a ${e.message}", Toast.LENGTH_SHORT).show()
                         }
                 }
                 .addOnFailureListener{e->
-                    progressDialog.dismiss()
+                    CustomProgressDialog.dismiss()
                     Toast.makeText(context, "Fallo la eliminacion debido a ${e.message}", Toast.LENGTH_SHORT).show()
 
                 }

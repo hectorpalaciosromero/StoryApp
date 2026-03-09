@@ -1,8 +1,8 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.widget.Filter
 import com.storya.storyapp.administrador.AdaptadorPdfAdmin
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 
 class FiltrarPdfCliente : Filter {
     var filtroList : ArrayList <Modelopdf>

@@ -1,6 +1,6 @@
 package com.storya.storyapp.administrador
 
-import android.app.ProgressDialog
+import com.storya.storyapp.CustomProgressDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
@@ -20,7 +20,7 @@ class Registrar_Admin : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegistrarAdminBinding
     private lateinit var firebaseAuth: FirebaseAuth
-    private lateinit var progressDialog: ProgressDialog
+    private lateinit var CustomProgressDialog: CustomProgressDialog
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,9 +28,9 @@ class Registrar_Admin : AppCompatActivity() {
         setContentView(binding.root)
 
         firebaseAuth = FirebaseAuth.getInstance()
-        progressDialog = ProgressDialog(this)
-        progressDialog.setTitle("Por favor espere")
-        progressDialog.setCanceledOnTouchOutside(false)
+        CustomProgressDialog = CustomProgressDialog(this)
+        CustomProgressDialog.setTitle("Por favor espere")
+        CustomProgressDialog.setCanceledOnTouchOutside(false)
         binding.IbRegresar.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()
         }
@@ -40,7 +40,7 @@ class Registrar_Admin : AppCompatActivity() {
         }
 
         binding.TxtTengoCuenta.setOnClickListener {
-            startActivity(Intent(this, Login_Admin::class.java))
+            startActivity(Intent(this, LoginAdmin::class.java))
         }
     }
 
@@ -85,15 +85,15 @@ class Registrar_Admin : AppCompatActivity() {
     }
 
     private fun crearCuentaAdmin(email: String, password: String) {
-        progressDialog.setMessage("Creando cuenta en...")
-        progressDialog.show()
+        CustomProgressDialog.setMessage("Creando cuenta en...")
+        CustomProgressDialog.show()
 
         firebaseAuth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener {
                 agregarinfoBD()
             }
             .addOnFailureListener { e ->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(
                     applicationContext,
                     "No se pudo crear la cuenta debido a ${e.message}",
@@ -106,11 +106,11 @@ class Registrar_Admin : AppCompatActivity() {
     }
 
     private fun agregarinfoBD() {
-        progressDialog.setMessage("Guardando información...")
+        CustomProgressDialog.setMessage("Guardando información...")
         val tiempo = System.currentTimeMillis()
         val uid = firebaseAuth.currentUser?.uid
         if (uid == null) {
-            progressDialog.dismiss()
+            CustomProgressDialog.dismiss()
             Toast.makeText(
                 applicationContext,
                 "Error: usuario no autenticado",
@@ -131,14 +131,14 @@ class Registrar_Admin : AppCompatActivity() {
         reference.child(uid)
             .setValue(datos_admin)
             .addOnSuccessListener {
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(applicationContext, "Cuenta creada", Toast.LENGTH_SHORT)
                     .show()
                 startActivity(Intent(this, MainActivity::class.java))
                 finishAffinity()
             }
             .addOnFailureListener { e ->
-                progressDialog.dismiss()
+                CustomProgressDialog.dismiss()
                 Toast.makeText(
                     applicationContext,
                     "No se pudo guardar la información debido a ${e.message}",

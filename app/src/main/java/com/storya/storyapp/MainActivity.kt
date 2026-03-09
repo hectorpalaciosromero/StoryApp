@@ -5,8 +5,8 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
-import com.storya.storyapp.Fragmentos_Admin.Fragment_admin_dashboard
-import com.storya.storyapp.Fragmentos_Admin.Fragment_admin_cuenta
+import com.storya.storyapp.fragmentosadmin.Fragment_admin_dashboard
+import com.storya.storyapp.fragmentosadmin.Fragment_admin_cuenta
 import com.storya.storyapp.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
     private fun comprobarsesion() {
         val firebaseUser = firebaseAuth.currentUser
         if (firebaseUser == null) {
-            startActivity(Intent(this, Elegir_rol::class.java))
+            startActivity(Intent(this, ElegirRol::class.java))
             finishAffinity()
         }else{
             /*Toast.makeText(applicationContext, "BIENVENIDO(A) ${firebaseUser.email}",

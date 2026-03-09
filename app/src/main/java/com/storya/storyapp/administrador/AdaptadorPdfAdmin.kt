@@ -10,12 +10,10 @@ import android.widget.Filterable
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 import com.storya.storyapp.databinding.ItemLibroAdminBinding
 
 class AdaptadorPdfAdmin : RecyclerView.Adapter<AdaptadorPdfAdmin.HolderPdfAdmin> , Filterable {
-
-    private lateinit var binding: ItemLibroAdminBinding
 
     private var m_context : Context
     public var pdfArrayList : ArrayList<Modelopdf>
@@ -35,8 +33,8 @@ class AdaptadorPdfAdmin : RecyclerView.Adapter<AdaptadorPdfAdmin.HolderPdfAdmin>
         parent: ViewGroup,
         viewType: Int
     ): HolderPdfAdmin {
-        binding = ItemLibroAdminBinding.inflate(LayoutInflater.from(m_context), parent, false)
-        return HolderPdfAdmin(binding.root)
+        val binding = ItemLibroAdminBinding.inflate(LayoutInflater.from(m_context), parent, false)
+        return HolderPdfAdmin(binding)
 
     }
 
@@ -128,7 +126,7 @@ class AdaptadorPdfAdmin : RecyclerView.Adapter<AdaptadorPdfAdmin.HolderPdfAdmin>
     }
 
 
-    inner class HolderPdfAdmin (itemView: View) : RecyclerView.ViewHolder(itemView){
+    inner class HolderPdfAdmin (val binding: ItemLibroAdminBinding) : RecyclerView.ViewHolder(binding.root){
 
         val VisualizadorPDF = binding.VisualizadorPDF
         val progressBar = binding.progressBar

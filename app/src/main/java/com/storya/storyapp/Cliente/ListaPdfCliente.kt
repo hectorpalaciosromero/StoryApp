@@ -1,11 +1,11 @@
-package com.storya.storyapp.Cliente
+package com.storya.storyapp.cliente
 
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.database.*
-import com.storya.storyapp.Modelos.Modelopdf
+import com.storya.storyapp.modelos.Modelopdf
 import com.storya.storyapp.databinding.ActivityListaPdfClienteBinding
 
 class ListaPdfCliente : AppCompatActivity() {
